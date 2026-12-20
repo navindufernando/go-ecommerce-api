@@ -1,12 +1,8 @@
 # Go E-commerce API
 
-A REST API for a small online shop, written in Go with PostgreSQL.
-
-I built this while following Tiago's (sikozonpc) tutorial,
-[ecom-go-api-project](https://github.com/sikozonpc/ecom-go-api-project).
-The products/orders structure and the Go + Postgres + sqlc + Goose stack come
-from there. On top of that I added users and login, admin permissions, stock
-that can't be oversold, order cancelling, rate limiting and tests.
+A REST API for a small online shop, written in Go with PostgreSQL. It provides
+product and order management, authentication, admin permissions, stock control,
+order cancellation, and rate limiting.
 
 ## What it does
 
