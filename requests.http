@@ -1,0 +1,77 @@
+@base = http://localhost:8080
+
+### health
+GET {{base}}/health
+
+### register
+POST {{base}}/v1/auth/register
+Content-Type: application/json
+
+{"email": "ada@example.com", "password": "correct-horse-battery"}
+
+### login
+# @name login
+POST {{base}}/v1/auth/login
+Content-Type: application/json
+
+{"email": "ada@example.com", "password": "correct-horse-battery"}
+
+### me
+GET {{base}}/v1/me
+Authorization: Bearer {{login.response.body.access_token}}
+
+### admin login (create one first with: make admin email=admin@example.com)
+# @name admin
+POST {{base}}/v1/auth/login
+Content-Type: application/json
+
+{"email": "admin@example.com", "password": "your-admin-password"}
+
+### create a product
+POST {{base}}/v1/products
+Authorization: Bearer {{admin.response.body.access_token}}
+Content-Type: application/json
+
+{"sku": "MUG-01", "name": "Coffee mug", "price_cents": 1299, "stock": 10}
+
+### list products
+GET {{base}}/v1/products
+
+### get one product
+GET {{base}}/v1/products/1
+
+### change the price
+PATCH {{base}}/v1/products/1
+Authorization: Bearer {{admin.response.body.access_token}}
+Content-Type: application/json
+
+{"price_cents": 1499}
+
+### place an order (send it twice: the second time you get the same order back)
+POST {{base}}/v1/orders
+Authorization: Bearer {{login.response.body.access_token}}
+Content-Type: application/json
+Idempotency-Key: my-first-order
+
+{"items": [{"product_id": 1, "quantity": 2}]}
+
+### my orders
+GET {{base}}/v1/orders
+Authorization: Bearer {{login.response.body.access_token}}
+
+### cancel
+POST {{base}}/v1/orders/1/cancel
+Authorization: Bearer {{login.response.body.access_token}}
+
+### mark as paid (admin)
+PATCH {{base}}/v1/orders/1
+Authorization: Bearer {{admin.response.body.access_token}}
+Content-Type: application/json
+
+{"status": "paid"}
+
+### refresh tokens
+POST {{base}}/v1/auth/refresh
+Content-Type: application/json
+
+{"refresh_token": "{{login.response.body.refresh_token}}"}

@@ -1,0 +1,22 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# TLS certificates and private keys
+*.pem
+*.key
+*.crt
+*.cer
+/certs/
+
+# Build output and temporary files
+/bin/
+/tmp/
+/api
+
+# Operating system and editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp
